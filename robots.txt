@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Crawlers de busca e assistentes de IA explicitamente bem-vindos
+User-agent: Googlebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://docaedivina.netlify.app/sitemap.xml
