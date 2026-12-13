@@ -149,8 +149,7 @@ window.DOCA_DIVINA_PRODUCTS = [
     allowLineChoice: true,
     image: "assets/img/mini-curral-comedouro-bois-madeira.jpg",
     gallery: [
-      { src: "assets/img/mini-curral-comedouro-bois-madeira.jpg", caption: "Comedouro coberto com 4 boizinhos em madeira" },
-      { src: "assets/img/chacara-duas-cabeceiras-mesa-artesanato.jpg", caption: "Exemplo real decorando mesa na Chácara Duas Cabeceiras" }
+      { src: "assets/img/mini-curral-comedouro-bois-madeira.jpg", caption: "Comedouro coberto com 4 boizinhos em madeira" }
     ],
     alt: "Miniatura artesanal de comedouro coberto de fazenda em madeira com telhadinho e quatro boizinhos ao redor do cocho",
     description:
