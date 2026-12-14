@@ -21,10 +21,10 @@
   <meta name="twitter:description" content="Porteiras com telhadinho, bonecos de barro queimado, carro de boi e cantinho do café feitos à mão em Goiás.">
   <meta name="twitter:image" content="assets/img/porteira-madeira-telhadinho-linha-raiz.jpg">
 
-  <link rel="icon" type="image/jpeg" href="assets/img/selo-doca-e-divina-artesanato.jpg">
+  <link rel="icon" type="image/png" href="assets/img/selo-doca-e-divina-artesanato-64.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 
   <!-- Dados Estruturados JSON-LD (Schema.org) para Google e Assistentes de IA -->
@@ -244,16 +244,20 @@
   </script>
 </head>
 <body>
+  <a href="#inicio" class="skip-link">Pular para o conteúdo</a>
   <!-- Faixa de Origem e Pronta Entrega -->
   <div class="topbar">
     Feito à mão na <strong>Chácara Duas Cabeceiras (Mara Rosa – GO)</strong> · Pronta entrega em <strong>Goiânia – GO</strong>
   </div>
 
   <!-- Cabeçalho -->
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand-link" aria-label="Doca & Divina Artesanato — Início">
-        <img src="assets/img/selo-doca-e-divina-artesanato.jpg" alt="Selo Doca & Divina Artesanato" class="brand-seal" width="50" height="50">
+        <picture>
+          <source type="image/webp" srcset="assets/img/selo-doca-e-divina-artesanato-160.webp">
+          <img src="assets/img/selo-doca-e-divina-artesanato.jpg" alt="Selo Doca & Divina Artesanato" class="brand-seal" width="46" height="46" decoding="async">
+        </picture>
         <span class="brand-text">
           <span class="brand-title">Doca <span>&amp;</span> Divina</span>
           <span class="brand-sub">Artesanato · Goiás</span>
@@ -286,7 +290,7 @@
     <!-- Hero Editorial -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-content">
           <span class="eyebrow">58 anos juntos · Artesanato Goiano Autoral</span>
           <h1 class="hero-title">
             Ele faz a madeira ganhar forma. <em>Ela faz a peça ganhar vida.</em>
@@ -297,7 +301,7 @@
           <div class="hero-actions">
             <a href="#catalogo" class="btn btn-primary">
               Ver Catálogo de Peças
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
             <a href="#" class="btn btn-whatsapp js-wa-general" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38.01.55.02.18.01.42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
@@ -323,19 +327,30 @@
 
         <div class="hero-visual">
           <div class="hero-main-frame">
-            <img
-              src="assets/img/porteira-madeira-telhadinho-linha-raiz.jpg"
-              alt="Porteira grande de madeira com telhadinho pintada à mão no estilo Linha Raiz da Doca & Divina Artesanato"
-              fetchpriority="high"
-            >
+            <picture>
+              <source type="image/webp" srcset="assets/img/porteira-madeira-telhadinho-linha-raiz-sm.webp 720w, assets/img/porteira-madeira-telhadinho-linha-raiz.webp 1152w" sizes="(max-width: 1040px) 92vw, 560px">
+              <img
+                src="assets/img/porteira-madeira-telhadinho-linha-raiz.jpg"
+                alt="Porteira grande de madeira com telhadinho pintada à mão no estilo Linha Raiz da Doca & Divina Artesanato"
+                width="1152"
+                height="864"
+                fetchpriority="high"
+                decoding="async"
+              >
+            </picture>
           </div>
-          <span class="hero-tag-pill">Feito a quatro mãos</span>
-          <div class="hero-couple-card">
-            <img src="assets/img/seu-doca-dona-divina-balanco-chacara.jpg" alt="Seu Doca de chapéu e Dona Divina sorrindo juntos no balanço de madeira">
-            <div>
-              <strong>Seu Doca &amp; Dona Divina</strong>
-              <span>Casados desde 1968 · 3 filhos, 11 netos e amor em cada detalhe.</span>
+          <div class="hero-couple-signature">
+            <div class="hero-couple-card">
+              <picture>
+                <source type="image/webp" srcset="assets/img/seu-doca-dona-divina-balanco-chacara-sm.webp 720w, assets/img/seu-doca-dona-divina-balanco-chacara.webp 960w" sizes="56px">
+                <img src="assets/img/seu-doca-dona-divina-balanco-chacara.jpg" alt="Seu Doca de chapéu e Dona Divina sorrindo juntos no balanço de madeira" width="52" height="52" decoding="async">
+              </picture>
+              <div>
+                <strong>Seu Doca &amp; Dona Divina</strong>
+                <span>Casados desde 1968 · 3 filhos, 11 netos e amor em cada detalhe.</span>
+              </div>
             </div>
+            <span class="hero-tag-pill">Feito a quatro mãos</span>
           </div>
         </div>
       </div>
@@ -345,8 +360,11 @@
     <div class="trust-strip" aria-label="Diferenciais do ateliê">
       <div class="container trust-grid">
         <div class="trust-item">
-          <div class="trust-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div class="trust-head">
+            <span class="trust-num" aria-hidden="true">01</span>
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
           </div>
           <div>
             <strong>Madeira Reaproveitada</strong>
@@ -354,8 +372,11 @@
           </div>
         </div>
         <div class="trust-item">
-          <div class="trust-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <div class="trust-head">
+            <span class="trust-num" aria-hidden="true">02</span>
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
           </div>
           <div>
             <strong>Barro Queimado Real</strong>
@@ -363,8 +384,11 @@
           </div>
         </div>
         <div class="trust-item">
-          <div class="trust-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <div class="trust-head">
+            <span class="trust-num" aria-hidden="true">03</span>
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            </div>
           </div>
           <div>
             <strong>Duas Linhas de Estilo</strong>
@@ -372,8 +396,11 @@
           </div>
         </div>
         <div class="trust-item">
-          <div class="trust-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div class="trust-head">
+            <span class="trust-num" aria-hidden="true">04</span>
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
           </div>
           <div>
             <strong>Pronta Entrega em Goiânia</strong>
@@ -387,7 +414,10 @@
     <section id="duas-linhas">
       <div class="container">
         <div class="section-header centered reveal">
-          <span class="eyebrow eyebrow-cerrado">Dois Jeitos de Decorar</span>
+          <div class="eyebrow-row">
+            <span class="section-index" aria-hidden="true">01</span>
+            <span class="eyebrow eyebrow-cerrado">Dois Jeitos de Decorar</span>
+          </div>
           <h2 class="section-title">Escolha o estilo que combina com a <em>sua casa</em></h2>
           <p class="section-lead">
             Nossas porteiras e peças em madeira podem ganhar dois acabamentos diferentes — do rústico sofisticado para áreas gourmet até a alegria vibrante da arte popular goiana.
@@ -397,7 +427,10 @@
         <div class="lines-grid">
           <article class="line-card reveal">
             <div class="line-media">
-              <img src="assets/img/porteira-madeira-telhadinho-linha-raiz.jpg" alt="Porteira de madeira no acabamento Linha Raiz com telhado terracota e madeira envelhecida" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/img/porteira-madeira-telhadinho-linha-raiz-sm.webp 720w, assets/img/porteira-madeira-telhadinho-linha-raiz.webp 1152w" sizes="(max-width: 860px) 92vw, 560px">
+                <img src="assets/img/porteira-madeira-telhadinho-linha-raiz.jpg" alt="Porteira de madeira no acabamento Linha Raiz com telhado terracota e madeira envelhecida" width="1152" height="864" loading="lazy" decoding="async">
+              </picture>
               <span class="line-pill raiz">Linha Raiz</span>
             </div>
             <div class="line-body">
@@ -419,9 +452,12 @@
             </div>
           </article>
 
-          <article class="line-card reveal">
+          <article class="line-card reveal" style="--reveal-delay: 80ms;">
             <div class="line-media">
-              <img src="assets/img/porteira-madeira-telhadinho-cores-da-divina.jpg" alt="Porteira de madeira no acabamento Cores da Divina com rosa-goiaba, verde-cerrado e flores pintadas à mão" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/img/porteira-madeira-telhadinho-cores-da-divina-sm.webp 720w, assets/img/porteira-madeira-telhadinho-cores-da-divina.webp 1152w" sizes="(max-width: 860px) 92vw, 560px">
+                <img src="assets/img/porteira-madeira-telhadinho-cores-da-divina.jpg" alt="Porteira de madeira no acabamento Cores da Divina com rosa-goiaba, verde-cerrado e flores pintadas à mão" width="1152" height="864" loading="lazy" decoding="async">
+              </picture>
               <span class="line-pill cores">Cores da Divina</span>
             </div>
             <div class="line-body">
@@ -450,7 +486,10 @@
     <section id="catalogo" class="catalog-section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Catálogo Oficial · Goiânia</span>
+          <div class="eyebrow-row">
+            <span class="section-index" aria-hidden="true">02</span>
+            <span class="eyebrow">Catálogo Oficial · Goiânia</span>
+          </div>
           <h2 class="section-title">Peças feitas sem pressa, <em>prontas para encantar</em></h2>
           <p class="section-lead">
             Clique em qualquer peça para ver medidas, opções de pintura, personalização com nome da sua chácara e pedir direto no WhatsApp.
@@ -459,12 +498,12 @@
 
         <div class="filter-bar" role="region" aria-label="Filtros do catálogo">
           <div class="filter-group" id="category-filters">
-            <button type="button" class="filter-btn active" data-filter-type="category" data-filter="all">Todas as Peças</button>
-            <button type="button" class="filter-btn" data-filter-type="category" data-filter="porteiras">Porteiras &amp; Roça</button>
-            <button type="button" class="filter-btn" data-filter-type="category" data-filter="barro">Barro Queimado</button>
-            <button type="button" class="filter-btn" data-filter-type="category" data-filter="casa">Cantinho do Café &amp; Casa</button>
-            <button type="button" class="filter-btn" data-filter-type="line" data-filter="raiz">Linha Raiz</button>
-            <button type="button" class="filter-btn" data-filter-type="line" data-filter="cores">Cores da Divina</button>
+            <button type="button" class="filter-btn active" data-filter-type="category" data-filter="all" aria-pressed="true">Todas as Peças</button>
+            <button type="button" class="filter-btn" data-filter-type="category" data-filter="porteiras" aria-pressed="false">Porteiras &amp; Roça</button>
+            <button type="button" class="filter-btn" data-filter-type="category" data-filter="barro" aria-pressed="false">Barro Queimado</button>
+            <button type="button" class="filter-btn" data-filter-type="category" data-filter="casa" aria-pressed="false">Cantinho do Café &amp; Casa</button>
+            <button type="button" class="filter-btn" data-filter-type="line" data-filter="raiz" aria-pressed="false">Linha Raiz</button>
+            <button type="button" class="filter-btn" data-filter-type="line" data-filter="cores" aria-pressed="false">Cores da Divina</button>
           </div>
           <span class="catalog-count" id="catalog-count" aria-live="polite"></span>
         </div>
@@ -479,7 +518,10 @@
     <section id="kits">
       <div class="container">
         <div class="section-header centered reveal">
-          <span class="eyebrow eyebrow-cerrado">Presentes com Alma</span>
+          <div class="eyebrow-row">
+            <span class="section-index" aria-hidden="true">03</span>
+            <span class="eyebrow eyebrow-cerrado">Presentes com Alma</span>
+          </div>
           <h2 class="section-title">Kits Especiais para <em>Presentear e Economizar</em></h2>
           <p class="section-lead">
             Combinações pensadas para inauguração de chácara, Dia das Mães, Dia dos Pais, Natal ou para deixar o seu cantinho do café completo.
@@ -497,20 +539,32 @@
       <div class="container story-grid">
         <div class="story-photos reveal">
           <div class="story-photo-tall">
-            <img src="assets/img/seu-doca-dona-divina-balanco-chacara.jpg" alt="Seu Doca e Dona Divina sentados abraçados no balanço de madeira" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="assets/img/seu-doca-dona-divina-balanco-chacara-sm.webp 720w, assets/img/seu-doca-dona-divina-balanco-chacara.webp 960w" sizes="(max-width: 860px) 92vw, 320px">
+              <img src="assets/img/seu-doca-dona-divina-balanco-chacara.jpg" alt="Seu Doca e Dona Divina sentados abraçados no balanço de madeira" width="960" height="960" loading="lazy" decoding="async">
+            </picture>
           </div>
           <div class="story-photo-stack">
             <div class="story-photo-small">
-              <img src="assets/img/seu-doca-dona-divina-varanda-duas-cabeceiras.jpg" alt="Seu Doca e Dona Divina sorrindo na varanda de tijolinho e parede terracota da Chácara Duas Cabeceiras" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/img/seu-doca-dona-divina-varanda-duas-cabeceiras-sm.webp 720w, assets/img/seu-doca-dona-divina-varanda-duas-cabeceiras.webp 1200w" sizes="(max-width: 860px) 45vw, 240px">
+                <img src="assets/img/seu-doca-dona-divina-varanda-duas-cabeceiras.jpg" alt="Seu Doca e Dona Divina sorrindo na varanda de tijolinho e parede terracota da Chácara Duas Cabeceiras" width="1200" height="1600" loading="lazy" decoding="async">
+              </picture>
             </div>
             <div class="story-photo-small">
-              <img src="assets/img/chacara-duas-cabeceiras-mesa-artesanato.jpg" alt="Seu Doca e Dona Divina sorrindo juntos na varanda terracota da Chácara Duas Cabeceiras" style="object-position: center 12%;" loading="lazy">
+              <picture>
+                <source type="image/webp" srcset="assets/img/chacara-duas-cabeceiras-mesa-artesanato-sm.webp 720w, assets/img/chacara-duas-cabeceiras-mesa-artesanato.webp 894w" sizes="(max-width: 860px) 45vw, 240px">
+                <img src="assets/img/chacara-duas-cabeceiras-mesa-artesanato.jpg" alt="Seu Doca e Dona Divina sorrindo juntos na varanda terracota da Chácara Duas Cabeceiras" width="894" height="1024" style="object-position: center 12%;" loading="lazy" decoding="async">
+              </picture>
             </div>
           </div>
         </div>
 
-        <div class="reveal">
-          <span class="eyebrow">Chácara Duas Cabeceiras · Mara Rosa, GO</span>
+        <div class="reveal" style="--reveal-delay: 80ms;">
+          <div class="eyebrow-row">
+            <span class="section-index" aria-hidden="true">04</span>
+            <span class="eyebrow">Chácara Duas Cabeceiras · Mara Rosa, GO</span>
+          </div>
           <h2 class="section-title">58 anos de casamento, <em>uma paixão descoberta na aposentadoria</em></h2>
 
           <blockquote class="story-quote">
@@ -547,7 +601,10 @@
     <section id="como-pedir">
       <div class="container">
         <div class="section-header centered reveal">
-          <span class="eyebrow">Simples e Direto com a Família</span>
+          <div class="eyebrow-row">
+            <span class="section-index" aria-hidden="true">05</span>
+            <span class="eyebrow">Simples e Direto com a Família</span>
+          </div>
           <h2 class="section-title">Como funciona seu pedido em <em>Goiânia</em></h2>
           <p class="section-lead">
             Como cada peça artesanal tem detalhes únicos, nosso atendimento pelo WhatsApp garante que você veja exatamente a peça que vai levar para casa.
@@ -556,17 +613,17 @@
 
         <div class="steps-grid">
           <article class="step-card reveal">
-            <div class="step-num">1</div>
+            <div class="step-num">01</div>
             <h3>Escolha sua peça ou estilo</h3>
             <p>Navegue pelo catálogo, escolha a categoria (e se prefere a Linha Raiz, Cores da Divina ou um nome personalizado na porteira) e clique em <strong>Pedir no WhatsApp</strong>.</p>
           </article>
-          <article class="step-card reveal">
-            <div class="step-num">2</div>
+          <article class="step-card reveal" style="--reveal-delay: 80ms;">
+            <div class="step-num">02</div>
             <h3>Veja fotos reais do estoque</h3>
             <p>Enviamos na hora fotos e vídeos reais das peças prontas que já estão aqui em <strong>Goiânia</strong> — especialmente dos bonecos de barro e porta-celulares, que têm desenhos exclusivos.</p>
           </article>
-          <article class="step-card reveal">
-            <div class="step-num">3</div>
+          <article class="step-card reveal" style="--reveal-delay: 160ms;">
+            <div class="step-num">03</div>
             <h3>Combinamos a entrega fácil</h3>
             <p>Pagamento simples por Pix ou na entrega, com entrega combinada em Goiânia ou retirada agendada. Tudo bem embalado e acompanhado da história do Seu Doca e da Dona Divina.</p>
           </article>
@@ -578,7 +635,10 @@
     <section id="duvidas" class="faq-section">
       <div class="container">
         <div class="section-header centered reveal">
-          <span class="eyebrow eyebrow-cerrado">Tire Suas Dúvidas</span>
+          <div class="eyebrow-row">
+            <span class="section-index" aria-hidden="true">06</span>
+            <span class="eyebrow eyebrow-cerrado">Tire Suas Dúvidas</span>
+          </div>
           <h2 class="section-title">Perguntas <em>Frequentes</em></h2>
         </div>
 
@@ -652,8 +712,11 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="assets/img/logo-doca-e-divina-artesanato.jpg" alt="Logo Doca & Divina Artesanato — Chácara Duas Cabeceiras, Mara Rosa - Goiás" class="footer-logo-img" loading="lazy">
-          <p style="font-size:0.92rem; max-width:340px; margin:0;">
+          <picture>
+            <source type="image/webp" srcset="assets/img/logo-doca-e-divina-artesanato-640.webp">
+            <img src="assets/img/logo-doca-e-divina-artesanato.jpg" alt="Logo Doca & Divina Artesanato — Chácara Duas Cabeceiras, Mara Rosa - Goiás" class="footer-logo-img" width="640" height="480" loading="lazy" decoding="async">
+          </picture>
+          <p class="footer-brand-desc">
             Artesanato goiano feito a quatro mãos em madeira reaproveitada e barro queimado por Seu Doca e Dona Divina.
           </p>
         </div>

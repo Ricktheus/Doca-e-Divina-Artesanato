@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const config = window.DOCA_DIVINA_CONFIG || {};
   const products = window.DOCA_DIVINA_PRODUCTS || [];
   const kits = window.DOCA_DIVINA_KITS || [];
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const WA_ICON_SVG =
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38.01.55.02.18.01.42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>';
@@ -47,6 +48,35 @@ document.addEventListener("DOMContentLoaded", () => {
     return `https://wa.me/${cleanPhone}?text=${encoded}`;
   }
 
+  function escapeAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function buildPictureHtml(jpgPath, alt, opts = {}) {
+    const {
+      sizes = "(max-width: 600px) 92vw, (max-width: 1040px) 46vw, 380px",
+      position = "",
+      lazy = true,
+      thumbOnly = false
+    } = opts;
+    const base = String(jpgPath).replace(/\.jpe?g$/i, "");
+    const isJpg = base !== jpgPath;
+    const styleAttr = position ? ` style="object-position:${escapeAttr(position)};"` : "";
+    const loadingAttr = lazy ? ' loading="lazy"' : "";
+    const imgTag = `<img src="${escapeAttr(jpgPath)}" alt="${escapeAttr(alt)}"${loadingAttr} decoding="async"${styleAttr}>`;
+    if (!isJpg) return imgTag;
+
+    const srcset = thumbOnly
+      ? `${base}-sm.webp`
+      : `${base}-sm.webp 720w, ${base}.webp 1400w`;
+    const sizesAttr = thumbOnly ? "" : ` sizes="${escapeAttr(sizes)}"`;
+    return `<picture><source type="image/webp" srcset="${escapeAttr(srcset)}"${sizesAttr}>${imgTag}</picture>`;
+  }
+
   // Configurar links globais de WhatsApp e Instagram
   document.querySelectorAll(".js-wa-general").forEach((el) => {
     el.href = buildWhatsAppUrl(config.defaultWhatsappMessage || "Olá!");
@@ -63,19 +93,42 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("current-year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // Cabeçalho compacto ao rolar
+  const siteHeader = document.getElementById("site-header") || document.querySelector(".site-header");
+  if (siteHeader) {
+    const updateHeaderScroll = () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 36);
+    };
+    updateHeaderScroll();
+    window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+  }
+
   // Menu mobile
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
+  function closeMobileMenu() {
+    if (!menuToggle || !navLinks) return;
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
     navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMobileMenu);
+    });
+    document.addEventListener("click", (event) => {
+      if (navLinks.classList.contains("open") && siteHeader && !siteHeader.contains(event.target)) {
+        closeMobileMenu();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navLinks.classList.contains("open")) {
+        closeMobileMenu();
+        menuToggle.focus();
+      }
     });
   }
 
@@ -84,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const catalogCount = document.getElementById("catalog-count");
   let activeFilter = { type: "category", value: "all" };
 
-  function renderProducts() {
+  function renderProducts(animateCards = false) {
     if (!productsGrid) return;
 
     const filtered = products.filter((item) => {
@@ -97,20 +150,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (catalogCount) {
       catalogCount.textContent =
         filtered.length === 1
-          ? "1 categoria exibida"
-          : `${filtered.length} categorias exibidas`;
+          ? "1 peça exibida"
+          : `${filtered.length} peças exibidas`;
     }
 
+    const useStagger = animateCards && !prefersReducedMotion.matches;
+
     productsGrid.innerHTML = filtered
-      .map((product) => {
+      .map((product, index) => {
         const waMsg = `Olá! Vim pelo site da Doca & Divina Artesanato e tenho interesse na peça: *${product.shortName}* (${formatBRL(product.price)}). Está disponível em Goiânia?`;
         const mediaHtml = product.image
-          ? `<img src="${product.image}" alt="${product.alt}" loading="lazy" style="${product.imagePosition ? `object-position:${product.imagePosition};` : ""}">`
+          ? buildPictureHtml(product.image, product.alt, {
+              position: product.imagePosition || "",
+              lazy: true
+            })
           : PORTA_CELULAR_SVG;
 
+        const enterClass = useStagger ? " is-entering" : "";
+        const staggerStyle = useStagger ? ` style="--stagger-i:${Math.min(index, 8)};"` : "";
+
         return `
-          <article class="product-card" data-product-id="${product.id}">
-            <div class="product-media js-open-modal" data-id="${product.id}" role="button" tabindex="0" aria-label="Ver detalhes de ${product.name}">
+          <article class="product-card${enterClass}" data-product-id="${product.id}"${staggerStyle}>
+            <div class="product-media js-open-modal" data-id="${product.id}" role="button" tabindex="0" aria-label="Ver detalhes de ${escapeAttr(product.name)}">
               ${mediaHtml}
               <div class="product-badges">
                 <span class="badge-tag">${product.badge}</span>
@@ -119,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
             <div class="product-content">
               <span class="product-cat">${product.categoryLabel}</span>
-              <h3 class="product-title js-open-modal" data-id="${product.id}">${product.name}</h3>
+              <h3 class="product-title js-open-modal" data-id="${product.id}" tabindex="0" role="button"><span class="product-title-text">${product.name}</span></h3>
               <p class="product-meta">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
                 ${product.dimensions}
@@ -144,15 +205,23 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // Filtros do catálogo
+  // Filtros do catálogo com transição suave
   const filterButtons = document.querySelectorAll("#category-filters .filter-btn");
   function setFilter(type, value) {
+    if (activeFilter.type === type && activeFilter.value === value) return;
     activeFilter = { type, value };
+
     filterButtons.forEach((btn) => {
       const match = btn.dataset.filterType === type && btn.dataset.filter === value;
       btn.classList.toggle("active", match);
+      btn.setAttribute("aria-pressed", String(match));
     });
-    renderProducts();
+
+    if (typeof document.startViewTransition === "function" && !prefersReducedMotion.matches) {
+      document.startViewTransition(() => renderProducts(false));
+    } else {
+      renderProducts(true);
+    }
   }
 
   filterButtons.forEach((btn) => {
@@ -173,12 +242,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const kitsGrid = document.getElementById("kits-grid");
   if (kitsGrid) {
     kitsGrid.innerHTML = kits
-      .map((kit) => {
+      .map((kit, idx) => {
         const waMsg = `Olá! Vim pelo site da Doca & Divina Artesanato e gostaria de pedir o *${kit.name}* (${formatBRL(kit.price)}) para entrega em Goiânia!`;
+        const pictureHtml = buildPictureHtml(kit.image, kit.name, { lazy: true });
         return `
-          <article class="kit-card reveal">
+          <article class="kit-card reveal" style="--reveal-delay: ${idx * 70}ms;">
             <div class="kit-header-img">
-              <img src="${kit.image}" alt="${kit.name}" loading="lazy">
+              ${pictureHtml}
               <span class="kit-ribbon">${kit.tag}</span>
             </div>
             <div class="kit-body">
@@ -202,6 +272,52 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
+  // Acordeão FAQ suave
+  document.querySelectorAll("#duvidas .faq-item").forEach((details) => {
+    const summary = details.querySelector("summary");
+    const answer = details.querySelector(".faq-answer");
+    if (!summary || !answer) return;
+
+    let anim = null;
+    summary.addEventListener("click", (event) => {
+      if (prefersReducedMotion.matches || typeof answer.animate !== "function") return;
+      event.preventDefault();
+
+      if (anim) {
+        anim.cancel();
+        anim = null;
+      }
+
+      if (details.open) {
+        const startHeight = answer.scrollHeight;
+        anim = answer.animate(
+          [
+            { maxHeight: `${startHeight}px`, opacity: 1, paddingBottom: "22px" },
+            { maxHeight: "0px", opacity: 0, paddingBottom: "0px" }
+          ],
+          { duration: 220, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+        );
+        anim.onfinish = () => {
+          details.open = false;
+          anim = null;
+        };
+      } else {
+        details.open = true;
+        const endHeight = answer.scrollHeight;
+        anim = answer.animate(
+          [
+            { maxHeight: "0px", opacity: 0, paddingBottom: "0px" },
+            { maxHeight: `${endHeight}px`, opacity: 1, paddingBottom: "22px" }
+          ],
+          { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+        );
+        anim.onfinish = () => {
+          anim = null;
+        };
+      }
+    });
+  });
+
   // Modal de Produto + Personalização Dinâmica
   const modalBackdrop = document.getElementById("product-modal");
   const modalCloseBtn = document.getElementById("modal-close");
@@ -222,6 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentProduct = null;
   let selectedLineText = "";
+  let lastFocusedTrigger = null;
 
   function updateModalWhatsAppAndPrice() {
     if (!currentProduct || !modalWaBtn) return;
@@ -266,7 +383,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function setActiveSlide(index) {
       const slide = gallery[index] || gallery[0];
-      modalMedia.innerHTML = `<img src="${slide.src}" alt="${product.alt}" style="${product.imagePosition ? `object-position:${product.imagePosition};` : ""}">`;
+      modalMedia.innerHTML = buildPictureHtml(slide.src, product.alt, {
+        sizes: "(max-width: 860px) 92vw, 440px",
+        position: product.imagePosition || "",
+        lazy: false
+      });
       modalCaption.textContent = slide.caption || "";
       modalThumbs.querySelectorAll(".modal-thumb").forEach((tb, idx) => {
         tb.classList.toggle("active", idx === index);
@@ -278,7 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .map(
           (slide, idx) => `
           <button type="button" class="modal-thumb ${idx === 0 ? "active" : ""}" data-slide="${idx}" aria-label="Ver foto ${idx + 1}">
-            <img src="${slide.src}" alt="">
+            ${buildPictureHtml(slide.src, "", { lazy: false, thumbOnly: true })}
           </button>
         `
         )
@@ -293,10 +414,11 @@ document.addEventListener("DOMContentLoaded", () => {
     setActiveSlide(0);
   }
 
-  function openProductModal(productId) {
+  function openProductModal(productId, triggerEl = null) {
     const product = products.find((p) => p.id === productId);
     if (!product || !modalBackdrop) return;
 
+    lastFocusedTrigger = triggerEl || document.activeElement;
     currentProduct = product;
     selectedLineText =
       product.line === "cores" ? "Linha Cores da Divina" : "Linha Raiz (Rústico)";
@@ -338,6 +460,10 @@ document.addEventListener("DOMContentLoaded", () => {
     modalBackdrop.classList.remove("open");
     modalBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+      lastFocusedTrigger.focus();
+    }
+    lastFocusedTrigger = null;
   }
 
   if (modalLineSelector) {
@@ -359,16 +485,23 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", (event) => {
     const trigger = event.target.closest(".js-open-modal");
     if (trigger && trigger.dataset.id) {
-      openProductModal(trigger.dataset.id);
+      openProductModal(trigger.dataset.id, trigger);
     }
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && modalBackdrop && modalBackdrop.classList.contains("open")) {
       closeProductModal();
+      return;
     }
-    if (event.key === "Enter" && event.target.classList.contains("js-open-modal") && event.target.dataset.id) {
-      openProductModal(event.target.dataset.id);
+    if (
+      (event.key === "Enter" || event.key === " ") &&
+      event.target.classList &&
+      event.target.classList.contains("js-open-modal") &&
+      event.target.dataset.id
+    ) {
+      event.preventDefault();
+      openProductModal(event.target.dataset.id, event.target);
     }
   });
 
@@ -380,11 +513,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Render inicial
-  renderProducts();
+  renderProducts(false);
 
-  // Animação suave de entrada
+  // Animação suave de entrada ao rolar
   const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -394,7 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
