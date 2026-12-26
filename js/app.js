@@ -93,6 +93,49 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("current-year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // Alternador de Tema (Claro / Escuro)
+  const themeToggle = document.getElementById("theme-toggle");
+  const metaColorScheme = document.getElementById("meta-color-scheme");
+  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme, persist = false) {
+    const isDark = theme === "dark";
+    const resolved = isDark ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", resolved);
+
+    if (metaColorScheme) metaColorScheme.setAttribute("content", resolved);
+    if (metaThemeColor) metaThemeColor.setAttribute("content", isDark ? "#1B130E" : "#B8532F");
+
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Ativar tema claro" : "Ativar tema escuro");
+      const labelEl = themeToggle.querySelector(".theme-toggle-label");
+      if (labelEl) labelEl.textContent = isDark ? "Claro" : "Escuro";
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem("doca-divina-theme", resolved);
+      } catch (e) {
+        // Ignora erro caso localStorage esteja bloqueado
+      }
+    }
+  }
+
+  let initialTheme = document.documentElement.getAttribute("data-theme") || "light";
+  try {
+    const saved = localStorage.getItem("doca-divina-theme");
+    if (saved === "dark" || saved === "light") initialTheme = saved;
+  } catch (e) {}
+  applyTheme(initialTheme, false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark", true);
+    });
+  }
+
   // Cabeçalho compacto ao rolar
   const siteHeader = document.getElementById("site-header") || document.querySelector(".site-header");
   if (siteHeader) {
