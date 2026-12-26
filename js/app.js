@@ -142,7 +142,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const filtered = products.filter((item) => {
       if (activeFilter.value === "all") return true;
-      if (activeFilter.type === "category") return item.category === activeFilter.value;
+      if (activeFilter.type === "category") {
+        if (activeFilter.value === "madeira") {
+          return item.category === "casa" || item.category === "porteiras";
+        }
+        if (activeFilter.value === "barro") {
+          return item.category === "barro-120" || item.category === "barro-90";
+        }
+        return item.category === activeFilter.value;
+      }
       if (activeFilter.type === "line") return item.line === activeFilter.value;
       return true;
     });
